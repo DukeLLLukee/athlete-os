@@ -1,7 +1,8 @@
 /* App shell first from cache, videos only when the user downloads them. Personal data never goes through here. */
-const FILES = ["apple-touch-icon.png","assets/index-Chf_aD2Y.css","assets/index-H11FkLpA.js","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","bg-phone.jpg","bg.jpg","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest","videos.json"]
-const SHELL = 'athlete-os-shell-b7fbf8b22b'
+const FILES = ["apple-touch-icon.png","assets/index-B_G0RMs6.css","assets/index-C4UabAQu.js","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest","sfondi/montagna-mac.jpg","sfondi/montagna-phone.jpg","videos.json"]
+const SHELL = 'athlete-os-shell-9ce70c7956'
 const VIDEOS = 'athlete-os-videos'
+const WALLS = 'athlete-os-walls' // photos: a changed photo needs a new file name
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))))
@@ -39,6 +40,19 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('/videos/')) {
     if (request.cache === 'no-store') return // explicit download
     event.respondWith(caches.open(VIDEOS).then((c) => c.match(url.href)).then((hit) => (hit ? slice(request, hit) : fetch(request))))
+    return
+  }
+  if (url.pathname.includes('/sfondi/')) {
+    event.respondWith((async () => {
+      const hit = await caches.match(request)
+      if (hit) return hit
+      const response = await fetch(request)
+      if (response.ok) {
+        const copy = response.clone()
+        event.waitUntil(caches.open(WALLS).then((c) => c.put(request, copy)).catch(() => {}))
+      }
+      return response
+    })())
     return
   }
   if (request.mode === 'navigate') {
