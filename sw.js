@@ -1,6 +1,6 @@
 /* App shell first from cache, videos only when the user downloads them. Personal data never goes through here. */
-const FILES = ["apple-touch-icon.png","assets/index-60SPiv8D.css","assets/index-BfEtOAn9.js","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","bg-phone.jpg","bg.jpg","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest","videos.json"]
-const SHELL = 'athlete-os-shell-fd4d1898fe'
+const FILES = ["apple-touch-icon.png","assets/index-Chf_aD2Y.css","assets/index-H11FkLpA.js","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","bg-phone.jpg","bg.jpg","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest","videos.json"]
+const SHELL = 'athlete-os-shell-b7fbf8b22b'
 const VIDEOS = 'athlete-os-videos'
 
 self.addEventListener('install', (event) => {
