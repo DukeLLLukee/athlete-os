@@ -1,6 +1,6 @@
 /* App shell first from cache, videos only when the user downloads them. Personal data never goes through here. */
-const FILES = ["apple-touch-icon.png","assets/index-C7R8Ecx4.css","assets/index-Cs7FXIiX.js","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest","sfondi/montagna-mac.jpg","sfondi/montagna-phone.jpg","videos.json"]
-const SHELL = 'athlete-os-shell-7c732d66c0'
+const FILES = ["apple-touch-icon.png","assets/index-CA3zZXWB.js","assets/index-pI_AIp4J.css","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","icon-192.png","icon-512.png","icon-maskable.png","index.html","manifest.webmanifest","sfondi/montagna-mac.jpg","sfondi/montagna-phone.jpg","videos.json"]
+const SHELL = 'athlete-os-shell-ccf248b5df'
 const VIDEOS = 'athlete-os-videos'
 const WALLS = 'athlete-os-walls' // photos: a changed photo needs a new file name
 
